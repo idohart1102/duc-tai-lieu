@@ -48,19 +48,22 @@ def cmd_ingest(a):
             print(i, proj['sources'][i]['type'], proj['sources'][i]['title'])
 
 
+def set_palette(d, proj, src='auto'):
+    if src == 'auto':
+        used = [r.get('palette') for r in registry()]
+        src = min(palette.PRESETS, key=lambda k: (used.count(k), list(palette.PRESETS).index(k)))
+    proj['palette'] = palette.build(src)
+    save(d, proj)
+    return proj['palette']
+
+
 def cmd_palette(a):
     if a.list:
         for k, v in palette.PRESETS.items():
             print(f'{k:11s} {v}')
         return
     d, proj = load(a.slug)
-    src = a.source
-    if src == 'auto':
-        used = [r.get('palette') for r in registry()]
-        src = min(palette.PRESETS, key=lambda k: (used.count(palette.PRESETS[k]), list(palette.PRESETS).index(k)))
-    p = palette.build(src)
-    proj['palette'] = p
-    save(d, proj)
+    p = set_palette(d, proj, a.source)
     print('Nguồn:', p['source'])
     for mode in ('light', 'dark'):
         print(mode, ' '.join(f'{k}={v}' for k, v in p[mode].items()))
@@ -160,9 +163,7 @@ def cmd_check(a):
     for fid in used - set(figs):
         if not os.path.exists(os.path.join(d, 'img', fid + '.png')):
             probs.append(f'hình {fid} được dùng nhưng chưa có prompt trong figures.md')
-    if not proj.get('palette'):
-        probs.append('chưa chọn bảng màu (forge.py palette <slug> <link coolors|auto>)')
-    else:
+    if proj.get('palette'):
         probs += [f'màu {r[0]} {r[1]} = {r[2]} {r[3]}' for r in palette.report(proj['palette']) if r[3] != 'ok']
     print('\n'.join(probs) if probs else 'Không thấy lỗi.')
     return 1 if probs else 0
@@ -170,6 +171,8 @@ def cmd_check(a):
 
 def cmd_build(a):
     d, proj = load(a.slug)
+    if not proj.get('palette'):
+        print('Bảng màu tự chọn:', set_palette(d, proj)['source'])
     r = build(d, proj, single=a.single)
     print(json.dumps(r, ensure_ascii=False, indent=1))
 
@@ -198,7 +201,7 @@ def main(argv=None):
     p = sp.add_parser('new', help='tạo project mới'); p.add_argument('slug', nargs='?'); p.add_argument('--title', required=True); p.add_argument('--brand'); p.set_defaults(f=cmd_new)
     p = sp.add_parser('ingest', help='thu nguồn: link YouTube/playlist, web, PDF, EPUB, DOCX, PPTX, ảnh, âm thanh, SRT/VTT, thư mục')
     p.add_argument('slug'); p.add_argument('sources', nargs='+'); p.add_argument('--langs', help='ưu tiên phụ đề, mặc định vi,vi-orig,en,en-orig'); p.set_defaults(f=cmd_ingest)
-    p = sp.add_parser('palette', help='chọn bảng màu từ link coolors.co, tên bảng có sẵn, hoặc auto')
+    p = sp.add_parser('palette', help='đổi bảng màu: tên bảng có sẵn hoặc auto (build tự chọn nếu chưa có)')
     p.add_argument('slug', nargs='?'); p.add_argument('source', nargs='?', default='auto'); p.add_argument('--list', action='store_true'); p.set_defaults(f=cmd_palette)
     p = sp.add_parser('images', help='tạo hình còn thiếu trong figures.md bằng gpt-image')
     p.add_argument('slug'); p.add_argument('ids', nargs='*'); p.add_argument('--force', action='store_true'); p.add_argument('-j', '--jobs', type=int, default=3); p.set_defaults(f=cmd_images)

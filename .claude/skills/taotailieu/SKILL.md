@@ -1,6 +1,6 @@
 ---
-name: forge
-description: Đúc một artifact học tập (trang HTML có mục lục, "Nắm nhanh", hình minh hoạ người que bằng gpt-image, tự kiểm tra, thuật ngữ) từ bất kỳ nguồn nào như YouTube, playlist, PDF, ebook, ảnh, website, file âm thanh, rồi đăng lên claude.ai. Dùng khi người dùng gọi /forge, đưa link hay tệp và muốn "làm artifact", "tổng hợp khoá học thành trang", "đúc trang học".
+name: taotailieu
+description: Đúc một artifact học tập (trang HTML có mục lục, "Nắm nhanh", hình minh hoạ người que bằng gpt-image, tự kiểm tra, thuật ngữ) từ bất kỳ nguồn nào như YouTube, playlist, PDF, ebook, ảnh, website, file âm thanh, rồi đăng lên claude.ai. Dùng khi người dùng gọi /taotailieu, đưa link hay tệp và muốn "làm artifact", "tổng hợp khoá học thành trang", "đúc trang học".
 ---
 
 # Đúc artifact
@@ -17,7 +17,7 @@ Mọi lệnh chạy ở gốc repo: `python3 forge.py <lệnh>`. Đọc `docs/co
 3. **Đọc và lên dàn ý.** Đọc toàn bộ `sources/`, chia phần (`parts`) và chương theo ý chứ không chép theo thứ tự nguồn. Một nguồn ngắn chỉ cần một phần. Khoá học dài có thể chia theo chủ đề lớn, mỗi chủ đề một file.
 4. **Viết nội dung.** Viết `content/overview.md` và các file phần theo `docs/content-format.md`. Mỗi ý có trích dẫn `[S1 12:30]`. Theo đúng `docs/writing-rules.md`.
 5. **Lên hình.** Viết `figures.md`: mỗi khái niệm chính một hình, khoảng 1 đến 2 hình mỗi chương. Mọi chi tiết, kể cả chữ trên hình, đều do gpt-image vẽ. Không dùng SVG hay ghép ảnh bằng code.
-6. **Chọn màu.** Chạy `forge.py palette <slug> <link coolors.co>`, chọn trên coolors.co bảng hợp với chủ đề. Không có ý tưởng thì dùng `auto` để lấy bảng có sẵn ít dùng nhất. Script tự kiểm tra độ tương phản. Có cảnh báo THẤP thì đổi bảng.
+6. **Màu.** Không cần làm gì: `build` tự lấy bảng có sẵn ít dùng nhất để các trang khác màu nhau. Muốn chọn bảng hợp chủ đề thì chạy `forge.py palette --list` rồi `forge.py palette <slug> <tên>`.
 7. **Tạo hình.** Chạy `forge.py images <slug>`. Script dùng 9router trước, không có thì dùng Codex CLI. Xem từng hình bằng Read sau khi thu nhỏ bằng `sips -Z 900`. Hình sai chữ, sai dấu hoặc sai ý thì sửa prompt rồi chạy `images <slug> <id> --force`, hoặc thêm `edit: <id>` để sửa trên hình cũ.
 8. **Soát một vòng.** Chạy `forge.py check <slug>` cho tới khi sạch. Tự đọc lại một lượt để tìm lỗi sai ý so với nguồn, trích dẫn lệch, câu tối nghĩa. Sửa thẳng vào nội dung. Không gọi thêm agent.
 9. **Dựng.** Chạy `forge.py build <slug>`, thêm `--single` nếu cần một file HTML gửi đi. Chụp thử bằng Chrome headless rồi xem, cả ngang 1280 lẫn dọc 390.

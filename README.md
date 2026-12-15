@@ -7,7 +7,7 @@
 - hình minh hoạ do **gpt-image-2.6** vẽ theo một nét người que thống nhất
 - trích dẫn bấm được, mở YouTube đúng giây
 - thực hành, tự kiểm tra, tra thuật ngữ
-- bảng màu lấy từ [coolors.co](https://coolors.co), tự kiểm tra độ tương phản, có chế độ tối
+- 7 bảng màu có sẵn đã kiểm tra độ tương phản, mỗi trang tự lấy một bảng khác, có chế độ tối
 
 ![Trang mẫu](docs/img/demo-chuong.jpg)
 
@@ -20,12 +20,12 @@
 ```
 nguồn ──ingest──▶ sources/*.txt ──Claude tổng hợp──▶ content/*.md + figures.md
                                                          │
-             palette (coolors) ──┐     images (gpt-image)┘
+             palette (tự chọn) ──┐     images (gpt-image)┘
                                  ▼             ▼
                                build ──▶ dist/<slug>/index.html ──▶ claude.ai artifact
 ```
 
-Phần tổng hợp nội dung do Claude Code làm theo skill `.claude/skills/forge`. Các bước còn lại là script Python, chỉ cần thư viện chuẩn.
+Phần tổng hợp nội dung do Claude Code làm theo skill `.claude/skills/taotailieu`. Các bước còn lại là script Python, chỉ cần thư viện chuẩn.
 
 ## Cài đặt
 
@@ -43,7 +43,7 @@ Tạo ảnh dùng [9router](https://github.com/decolua/9router) (model `cx/gpt-i
 Mở repo trong Claude Code rồi gõ:
 
 ```
-/forge https://www.youtube.com/playlist?list=...  bảng màu https://coolors.co/fdf0ea-046e75-dcefeb-b9603f-14292b
+/taotailieu https://www.youtube.com/playlist?list=...
 ```
 
 Claude chạy hết quy trình: thu nguồn, viết nội dung, lên hình, tạo ảnh, soát, dựng trang rồi đăng lên claude.ai và trả link.
@@ -54,7 +54,7 @@ Claude chạy hết quy trình: thu nguồn, viết nội dung, lên hình, tạ
 |---|---|
 | `python3 forge.py new <slug> --title "..."` | Tạo project trong `work/<slug>/` |
 | `python3 forge.py ingest <slug> <nguồn>...` | Thu nguồn: link YouTube/playlist/web, PDF, EPUB, DOCX, PPTX, ảnh, âm thanh, SRT/VTT, thư mục |
-| `python3 forge.py palette <slug> <link coolors \| tên \| auto>` | Gán bảng màu, kiểm tra tương phản. `palette --list` xem bảng có sẵn |
+| `python3 forge.py palette <slug> <tên \| auto>` | Đổi bảng màu (không bắt buộc, `build` tự chọn). `palette --list` xem bảng có sẵn |
 | `python3 forge.py images <slug> [id...] [--force]` | Tạo hình còn thiếu trong `figures.md` |
 | `python3 forge.py check <slug>` | Soát quy tắc viết, trích dẫn, hình, màu |
 | `python3 forge.py build <slug> [--single]` | Dựng `dist/<slug>/`. Với `--single`, dựng thêm một file HTML có ảnh nhúng sẵn |

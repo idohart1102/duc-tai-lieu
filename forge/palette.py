@@ -1,4 +1,4 @@
-"""Bảng màu: nhận link coolors.co (hoặc danh sách mã hex), tự gán vai trò màu và kiểm tra độ tương phản WCAG.
+"""Bảng màu: lấy từ bảng có sẵn (hoặc danh sách mã hex), tự gán vai trò màu và kiểm tra độ tương phản WCAG.
 
 Vai trò:
   bg     nền trang          paper  nền thẻ, khung ảnh
@@ -9,24 +9,24 @@ Mỗi vai trò có thêm bản tối (dark).
 """
 import colorsys, re
 
-# Bảng có sẵn, mỗi bảng là một link coolors để mở xem và chỉnh.
+# Bảng có sẵn: nền, điểm nhấn, nền nhấn, màu nhóm, chữ.
 PRESETS = {
-    'dao-ngoc':   'https://coolors.co/fdf0ea-046e75-dcefeb-b9603f-14292b',  # hồng đào, xanh ngọc
-    'xam-xanh':   'https://coolors.co/eef2f6-a8327f-2256b0-1d2430-ffffff',  # xám xanh, tím hồng
-    'kem-la':     'https://coolors.co/f7f3e8-2f6b3f-e9b44c-9b3d12-1f2a1f',  # kem, xanh lá, mù tạt
-    'cat-bien':   'https://coolors.co/f4efe6-1d5c8c-f2a65a-c8553d-17263a',  # cát, xanh biển, cam
-    'lavender':   'https://coolors.co/f3f0fa-5b3fa6-f0b8c8-2e7d6b-221c33',  # tím nhạt, tím đậm
-    'chanh-than': 'https://coolors.co/f6f8ec-3d5a00-c6d86b-b8432f-1e2416',  # vàng chanh, xanh rêu
-    'gach-kem':   'https://coolors.co/fbf3ec-a23e2a-e7c9a9-2a5d67-2b1d18',  # kem, đỏ gạch, xanh cổ vịt
+    'dao-ngoc':   'fdf0ea-046e75-dcefeb-b9603f-14292b',  # hồng đào, xanh ngọc
+    'xam-xanh':   'eef2f6-a8327f-2256b0-1d2430-ffffff',  # xám xanh, tím hồng
+    'kem-la':     'f7f3e8-2f6b3f-e9b44c-9b3d12-1f2a1f',  # kem, xanh lá, mù tạt
+    'cat-bien':   'f4efe6-1d5c8c-f2a65a-c8553d-17263a',  # cát, xanh biển, cam
+    'lavender':   'f3f0fa-5b3fa6-f0b8c8-2e7d6b-221c33',  # tím nhạt, tím đậm
+    'chanh-than': 'f6f8ec-3d5a00-c6d86b-b8432f-1e2416',  # vàng chanh, xanh rêu
+    'gach-kem':   'fbf3ec-a23e2a-e7c9a9-2a5d67-2b1d18',  # kem, đỏ gạch, xanh cổ vịt
 }
 
 
 def parse(src):
-    """Link coolors (…/palette/aaa-bbb… hoặc …/aaa-bbb…), tên preset, hoặc chuỗi hex cách nhau bởi dấu - , hoặc khoảng trắng."""
+    """Tên bảng có sẵn, hoặc chuỗi mã hex cách nhau bởi dấu - , hoặc khoảng trắng."""
     src = PRESETS.get(src, src)
     hexes = re.findall(r'(?<![0-9a-fA-F])([0-9a-fA-F]{6})(?![0-9a-fA-F])', src.split('?')[0])
     if len(hexes) < 2:
-        raise SystemExit('Cần ít nhất 2 mã màu. Ví dụ: https://coolors.co/fdf0ea-046e75-dcefeb-b9603f-14292b')
+        raise SystemExit('Cần tên bảng có sẵn (forge.py palette --list) hoặc ít nhất 2 mã màu, ví dụ fdf0ea-046e75-14292b')
     return ['#' + h.lower() for h in hexes]
 
 
@@ -116,7 +116,7 @@ def report(p):
 def build(src):
     cols = parse(src)
     p = roles(cols)
-    p['source'] = src if src.startswith('http') else PRESETS.get(src, 'https://coolors.co/' + '-'.join(c[1:] for c in cols))
+    p['source'] = src if src in PRESETS else '-'.join(c[1:] for c in cols)
     return p
 
 
