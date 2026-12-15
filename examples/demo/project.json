@@ -1,0 +1,53 @@
+{
+  "slug": "demo-nho-lau",
+  "title": "Học để nhớ lâu: nhắc lại ngắt quãng và tự kiểm tra",
+  "brand": "Học để nhớ lâu",
+  "lang": "vi",
+  "description": "Trang mẫu của artifact-forge: hai chương ngắn về nhắc lại ngắt quãng và tự kiểm tra, có hình người que minh hoạ.",
+  "created": "2026-12-15",
+  "sources": {
+    "S1": {
+      "type": "web",
+      "title": "Spaced repetition (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Spaced_repetition",
+      "label": "Wiki 1"
+    },
+    "S2": {
+      "type": "web",
+      "title": "Testing effect (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Testing_effect",
+      "label": "Wiki 2"
+    }
+  },
+  "parts": [
+    {
+      "key": "a",
+      "name": "",
+      "file": "content/main.md"
+    }
+  ],
+  "palette": {
+    "light": {
+      "bg": "#fdf0ea",
+      "paper": "#ffffff",
+      "fg": "#14292b",
+      "mut": "#5d6867",
+      "line": "#ebd2c9",
+      "acc": "#046e75",
+      "accbg": "#dcebec",
+      "hd": "#a85739"
+    },
+    "dark": {
+      "bg": "#011d1e",
+      "paper": "#012528",
+      "fg": "#fef9f7",
+      "mut": "#a5acab",
+      "line": "#022c2f",
+      "acc": "#61a4a8",
+      "accbg": "#022a2c",
+      "hd": "#ce9079"
+    },
+    "source": "https://coolors.co/fdf0ea-046e75-dcefeb-b9603f-14292b"
+  },
+  "artifact": null
+}

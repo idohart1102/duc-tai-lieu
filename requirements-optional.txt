@@ -1,0 +1,5 @@
+# Không bắt buộc. Có thì trích PDF và nén ảnh tốt hơn.
+pypdf
+Pillow
+# Chuyển giọng nói thành chữ khi video không có phụ đề (chọn một)
+mlx-whisper ; sys_platform == "darwin" and platform_machine == "arm64"

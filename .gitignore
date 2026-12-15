@@ -1,0 +1,11 @@
+# Dữ liệu làm việc và kết quả: không đưa lên Git (bản quyền nguồn, dung lượng)
+work/
+dist/
+*.key
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
