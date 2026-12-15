@@ -1,4 +1,4 @@
-# artifact-forge
+# duc-tai-lieu
 
 Đúc **trang học tập có hình minh hoạ người que** từ bất kỳ nguồn nào: video YouTube, playlist, PDF, ebook, ảnh, website, file âm thanh, slide. Mỗi trang là một file HTML gồm:
 
@@ -25,12 +25,12 @@ nguồn ──ingest──▶ sources/*.txt ──Claude tổng hợp──▶ c
                                build ──▶ dist/<slug>/index.html ──▶ claude.ai artifact
 ```
 
-Phần tổng hợp nội dung do Claude Code làm theo skill `.claude/skills/taotailieu`. Các bước còn lại là script Python, chỉ cần thư viện chuẩn.
+Phần tổng hợp nội dung do Claude Code làm theo skill `.claude/skills/ductailieu`. Các bước còn lại là script Python, chỉ cần thư viện chuẩn.
 
 ## Cài đặt
 
 ```bash
-git clone https://github.com/idohart1102/artifact-forge && cd artifact-forge
+git clone https://github.com/idohart1102/duc-tai-lieu && cd duc-tai-lieu
 cp .env.example .env              # điền ROUTER_KEY hoặc ROUTER_KEY_FILE
 brew install yt-dlp webp          # yt-dlp cho YouTube, cwebp để nén ảnh
 pip install -r requirements-optional.txt   # không bắt buộc
@@ -43,7 +43,7 @@ Tạo ảnh dùng [9router](https://github.com/decolua/9router) (model `cx/gpt-i
 Mở repo trong Claude Code rồi gõ:
 
 ```
-/taotailieu https://www.youtube.com/playlist?list=...
+/ductailieu https://www.youtube.com/playlist?list=...
 ```
 
 Claude chạy hết quy trình: thu nguồn, viết nội dung, lên hình, tạo ảnh, soát, dựng trang rồi đăng lên claude.ai và trả link.

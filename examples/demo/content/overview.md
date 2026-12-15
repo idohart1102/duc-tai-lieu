@@ -1,4 +1,4 @@
-@eyebrow: Trang mẫu · artifact-forge
+@eyebrow: Trang mẫu · duc-tai-lieu
 # Học để nhớ lâu
 @one: Đọc lại nhiều lần cho cảm giác đã thuộc, nhưng hai cách giúp nhớ lâu thật là nhắc lại ngắt quãng và tự kiểm tra.
 @quick: Trí nhớ phai nhanh nhất trong vài ngày đầu; mỗi lần ôn đúng lúc sắp quên thì đường quên thoải hơn [S1].

@@ -1,6 +1,6 @@
 ---
-name: taotailieu
-description: Đúc một artifact học tập (trang HTML có mục lục, "Nắm nhanh", hình minh hoạ người que bằng gpt-image, tự kiểm tra, thuật ngữ) từ bất kỳ nguồn nào như YouTube, playlist, PDF, ebook, ảnh, website, file âm thanh, rồi đăng lên claude.ai. Dùng khi người dùng gọi /taotailieu, đưa link hay tệp và muốn "làm artifact", "tổng hợp khoá học thành trang", "đúc trang học".
+name: ductailieu
+description: Đúc một artifact học tập (trang HTML có mục lục, "Nắm nhanh", hình minh hoạ người que bằng gpt-image, tự kiểm tra, thuật ngữ) từ bất kỳ nguồn nào như YouTube, playlist, PDF, ebook, ảnh, website, file âm thanh, rồi đăng lên claude.ai. Dùng khi người dùng gọi /ductailieu, đưa link hay tệp và muốn "làm artifact", "tổng hợp khoá học thành trang", "đúc trang học".
 ---
 
 # Đúc artifact
